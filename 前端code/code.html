@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园二手交易平台</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1e5799 0%, #207cca 51%, #2989d8 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+        
+        /* 登录界面样式 */
+        #login-container {
+            display: flex;
+            max-width: 900px;
+            width: 100%;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            transition: transform 0.5s ease, opacity 0.5s ease;
+        }
+        
+        .left-section {
+            flex: 1;
+            background: linear-gradient(to bottom right, #1e5799, #2989d8);
+            color: white;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .right-section {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .logo {
+            margin-bottom: 20px;
+        }
+        
+        .logo i {
+            font-size: 48px;
+            color: #ffcc00;
+        }
+        
+        .logo h1 {
+            font-size: 28px;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+        
+        .features {
+            margin: 30px 0;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .feature i {
+            font-size: 24px;
+            margin-right: 15px;
+            color: #ffcc00;
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .login-header h2 {
+            color: #1e5799;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .login-header p {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #444;
+            font-weight: 500;
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+        }
+        
+        .input-with-icon input {
+            width: 100%;
+            padding: 14px 14px 14px 45px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .input-with-icon input:focus {
+            border-color: #2989d8;
+            box-shadow: 0 0 0 3px rgba(41, 137, 216, 0.2);
+            outline: none;
+        }
+        
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .remember {
+            display: flex;
+            align-items: center;
+        }
+        
+        .remember input {
+            margin-right: 8px;
+        }
+        
+        .forgot-password {
+            color: #2989d8;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(to right, #1e5799, #2989d8);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .login-btn:hover {
+            background: linear-gradient(to right, #15437a, #2070b5);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .register-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #666;
+        }
+        
+        .register-link a {
+            color: #2989d8;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 25px 0;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .divider span {
+            padding: 0 15px;
+            color: #888;
+        }
+        
+        .social-login {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .social-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f5f5f5;
+            color: #555;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .social-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .social-btn.facebook:hover {
+            background: #3b5998;
+            color: white;
+        }
+        
+        .social-btn.google:hover {
+            background: #dd4b39;
+            color: white;
+        }
+        
+        .social-btn.wechat:hover {
+            background: #09b83e;
+            color: white;
+        }
+        
+        /* 主界面样式 */
+        #main-container {
+            display: none;
+            max-width: 1200px;
+            width: 100%;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            min-height: 90vh;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: linear-gradient(to right, #1e5799, #2989d8);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .header-logo i {
+            font-size: 28px;
+            color: #ffcc00;
+        }
+        
+        .header-logo h1 {
+            font-size: 22px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #ffcc00;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #1e5799;
+        }
+        
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .main-content {
+            display: flex;
+            flex: 1;
+        }
+        
+        .sidebar {
+            width: 250px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-right: 1px solid #eee;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .menu-item {
+            padding: 12px 15px;
+            border-radius: 5px;
+            margin-bottom: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+        
+        .menu-item:hover, .menu-item.active {
+            background: #e9ecef;
+            color: #1e5799;
+        }
+        
+        .menu-item i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        .content {
+            flex: 1;
+            padding: 25px;
+        }
+        
+        .welcome-section {
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .welcome-section h2 {
+            color: #1e5799;
+            margin-bottom: 10px;
+        }
+        
+        .search-bar {
+            display: flex;
+            margin-bottom: 25px;
+            gap: 10px;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        .search-btn {
+            padding: 12px 25px;
+            background: #2989d8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        
+        .categories {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+        
+        .category {
+            min-width: 120px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .category:hover {
+            background: #e9ecef;
+            transform: translateY(-3px);
+        }
+        
+        .category i {
+            font-size: 24px;
+            color: #2989d8;
+            margin-bottom: 10px;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .product-card {
+            border: 1px solid #eee;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-image {
+            height: 180px;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+        }
+        
+        .product-image i {
+            font-size: 60px;
+            color: #adb5bd;
+        }
+        
+        .product-info {
+            padding: 15px;
+        }
+        
+        .product-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #343a40;
+        }
+        
+        .product-price {
+            color: #e74c3c;
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #6c757d;
+            font-size: 14px;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .action-btn {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .buy-btn {
+            background: #2989d8;
+            color: white;
+        }
+        
+        .buy-btn:hover {
+            background: #1e5799;
+        }
+        
+        .fav-btn {
+            background: #f8f9fa;
+            color: #6c757d;
+        }
+        
+        .fav-btn:hover {
+            background: #e9ecef;
+        }
+        
+        .footer {
+            background: #f8f9fa;
+            padding: 15px;
+            text-align: center;
+            color: #6c757d;
+            border-top: 1px solid #eee;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            #login-container {
+                flex-direction: column;
+            }
+            
+            .left-section {
+                padding: 30px 20px;
+            }
+            
+            .right-section {
+                padding: 30px 20px;
+            }
+            
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #eee;
+            }
+            
+            .categories {
+                flex-wrap: wrap;
+            }
+        }
+        
+        /* 过渡动画 */
+        .fade-out {
+            animation: fadeOut 0.5s forwards;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s forwards;
+        }
+        
+        @keyframes fadeOut {
+            from { opacity: 1; transform: scale(1); }
+            to { opacity: 0; transform: scale(0.95); display: none; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); display: flex; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 登录界面 -->
+    <div id="login-container">
+        <div class="left-section">
+            <div class="logo">
+                <i class="fas fa-book"></i>
+                <h1>校园二手交易平台</h1>
+            </div>
+            
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-book-open"></i>
+                    <p>买卖教材、学习资料、电子产品</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <p>实惠价格，学生专属优惠</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-shield-alt"></i>
+                    <p>安全交易，校内认证保障</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-recycle"></i>
+                    <p>绿色环保，促进资源循环利用</p>
+                </div>
+            </div>
+            
+            <div class="quote">
+                <p>"让闲置物品找到新主人，让校园生活更便捷"</p>
+            </div>
+        </div>
+        
+        <div class="right-section">
+            <div class="login-header">
+                <h2>欢迎回来</h2>
+                <p>请登录您的账户</p>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">学号/邮箱</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" placeholder="请输入学号或邮箱" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">密码</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="请输入密码" required>
+                    </div>
+                </div>
+                
+                <div class="options">
+                    <div class="remember">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">记住我</label>
+                    </div>
+                    <a href="#" class="forgot-password">忘记密码?</a>
+                </div>
+                
+                <button type="submit" class="login-btn">登录</button>
+            </form>
+            
+            <div class="divider">
+                <span>或使用以下方式登录</span>
+            </div>
+            
+            <div class="social-login">
+                <div class="social-btn facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </div>
+                <div class="social-btn google">
+                    <i class="fab fa-google"></i>
+                </div>
+                <div class="social-btn wechat">
+                    <i class="fab fa-weixin"></i>
+                </div>
+            </div>
+            
+            <div class="register-link">
+                <p>还没有账号? <a href="#">立即注册</a></p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 主界面 -->
+    <div id="main-container">
+        <div class="header">
+            <div class="header-logo">
+                <i class="fas fa-book"></i>
+                <h1>校园二手交易平台</h1>
+            </div>
+            
+            <div class="user-info">
+                <div class="user-avatar">S</div>
+                <span id="username-display">学生用户</span>
+                <button class="logout-btn" id="logout-btn">退出登录</button>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="sidebar">
+                <ul class="sidebar-menu">
+                    <li class="menu-item active">
+                        <i class="fas fa-home"></i>
+                        <span>首页</span>
+                    </li>
+                    <li class="menu-item">
+                        <i class="fas fa-book"></i>
+                        <span>教材书籍</span>
+                    </li>
+                    <li class="menu-item">
+                        <i class="fas fa-laptop"></i>
+                        <span>电子产品</span>
+                    </li>
+                    <li class="menu-item">
+                        <i class="fas fa-tshirt"></i>
+                        <span>生活用品</span>
+                    </li>
+                    <li class="menu-item">
+                        <i class="fas fa-bicycle"></i>
+                        <span>交通工具</span>
+                    </li>
+                    <li class="menu-item">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>发布商品</span>
+                    </li>
+                    <li class="menu-item">
+                        <i class="fas fa-heart"></i>
+                        <span>我的收藏</span>
+                    </li>
+                    <li class="menu-item">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>我的订单</span>
+                    </li>
+                    <li class="menu-item">
+                        <i class="fas fa-cog"></i>
+                        <span>账户设置</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="content">
+                <div class="welcome-section">
+                    <h2>欢迎回来, <span id="welcome-username">同学</span>!</h2>
+                    <p>发现校园里的宝藏二手商品，省钱又环保</p>
+                </div>
+                
+                <div class="search-bar">
+                    <input type="text" class="search-input" placeholder="搜索教材、电子产品、生活用品...">
+                    <button class="search-btn">搜索</button>
+                </div>
+                
+                <div class="categories">
+                    <div class="category">
+                        <i class="fas fa-book"></i>
+                        <div>教材书籍</div>
+                    </div>
+                    <div class="category">
+                        <i class="fas fa-laptop"></i>
+                        <div>电子产品</div>
+                    </div>
+                    <div class="category">
+                        <i class="fas fa-tshirt"></i>
+                        <div>服装鞋帽</div>
+                    </div>
+                    <div class="category">
+                        <i class="fas fa-bicycle"></i>
+                        <div>交通工具</div>
+                    </div>
+                    <div class="category">
+                        <i class="fas fa-music"></i>
+                        <div>乐器</div>
+                    </div>
+                    <div class="category">
+                        <i class="fas fa-dumbbell"></i>
+                        <div>体育用品</div>
+                    </div>
+                </div>
+                
+                <h3 style="margin-bottom: 20px; color: #343a40;">热门商品</h3>
+                
+                <div class="products-grid">
+                    <!-- 商品卡片会通过JS动态生成 -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2023 校园二手交易平台 | 让闲置物品流动起来</p>
+        </div>
+    </div>
+
+    <script>
+        // 模拟商品数据
+        const products = [
+            { id: 1, title: "高等数学教材", price: "¥25", category: "教材书籍", condition: "九成新", seller: "张同学", image: "book" },
+            { id: 2, title: "笔记本电脑", price: "¥2200", category: "电子产品", condition: "八成新", seller: "李同学", image: "laptop" },
+            { id: 3, title: "自行车", price: "¥350", category: "交通工具", condition: "七成新", seller: "王同学", image: "bicycle" },
+            { id: 4, title: "吉他", price: "¥400", category: "乐器", condition: "九成新", seller: "刘同学", image: "guitar" },
+            { id: 5, title: "冬季羽绒服", price: "¥180", category: "服装鞋帽", condition: "全新", seller: "陈同学", image: "tshirt" },
+            { id: 6, title: "英语四级词汇", price: "¥15", category: "教材书籍", condition: "八成新", seller: "赵同学", image: "book" },
+            { id: 7, title: "篮球", price: "¥60", category: "体育用品", condition: "七成新", seller: "孙同学", image: "basketball" },
+            { id: 8, title: "台灯", price: "¥45", category: "生活用品", condition: "九成新", seller: "周同学", image: "lamp" }
+        ];
+        
+        // 渲染商品列表
+        function renderProducts() {
+            const productsGrid = document.querySelector('.products-grid');
+            productsGrid.innerHTML = '';
+            
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                
+                let iconClass;
+                switch(product.image) {
+                    case 'book': iconClass = 'fas fa-book'; break;
+                    case 'laptop': iconClass = 'fas fa-laptop'; break;
+                    case 'bicycle': iconClass = 'fas fa-bicycle'; break;
+                    case 'guitar': iconClass = 'fas fa-guitar'; break;
+                    case 'tshirt': iconClass = 'fas fa-tshirt'; break;
+                    case 'basketball': iconClass = 'fas fa-basketball-ball'; break;
+                    case 'lamp': iconClass = 'fas fa-lightbulb'; break;
+                    default: iconClass = 'fas fa-box';
+                }
+                
+                productCard.innerHTML = `
+                    <div class="product-image">
+                        <i class="${iconClass}"></i>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">${product.title}</div>
+                        <div class="product-price">${product.price}</div>
+                        <div class="product-meta">
+                            <span>${product.condition}</span>
+                            <span>${product.seller}</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="action-btn buy-btn">购买</button>
+                            <button class="action-btn fav-btn">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                productsGrid.appendChild(productCard);
+            });
+        }
+        
+        // 登录表单提交处理
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if(username && password) {
+                // 显示加载效果
+                const loginBtn = document.querySelector('.login-btn');
+                loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 登录中...';
+                loginBtn.disabled = true;
+                
+                // 模拟登录过程
+                setTimeout(() => {
+                    // 更新主界面显示的用户名
+                    document.getElementById('username-display').textContent = username;
+                    document.getElementById('welcome-username').textContent = username;
+                    
+                    // 添加动画效果切换界面
+                    const loginContainer = document.getElementById('login-container');
+                    const mainContainer = document.getElementById('main-container');
+                    
+                    loginContainer.classList.add('fade-out');
+                    
+                    setTimeout(() => {
+                        loginContainer.style.display = 'none';
+                        mainContainer.style.display = 'flex';
+                        mainContainer.classList.add('fade-in');
+                        
+                        // 渲染商品列表
+                        renderProducts();
+                    }, 500);
+                }, 1500);
+            } else {
+                alert('请填写用户名和密码');
+            }
+        });
+        
+        // 退出登录处理
+        document.getElementById('logout-btn').addEventListener('click', function() {
+            const loginContainer = document.getElementById('login-container');
+            const mainContainer = document.getElementById('main-container');
+            
+            mainContainer.classList.add('fade-out');
+            
+            setTimeout(() => {
+                mainContainer.style.display = 'none';
+                loginContainer.style.display = 'flex';
+                loginContainer.classList.add('fade-in');
+                
+                // 重置登录表单
+                document.getElementById('loginForm').reset();
+                const loginBtn = document.querySelector('.login-btn');
+                loginBtn.innerHTML = '登录';
+                loginBtn.disabled = false;
+            }, 500);
+        });
+        
+        // 初始化界面
+        renderProducts();
+    </script>
+</body>
+</html>
